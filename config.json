@@ -1,0 +1,12 @@
+{
+  "research_file": "research.md",
+  "category_id": "",
+  "search_query": "",
+  "region": "IN",
+  "language": "en",
+  "voice": "en-IN-PrabhatNeural",
+  "lookback_days": 7,
+  "formats": ["long", "short"],
+  "privacy": "public",
+  "model": "gemini-3.8-flash"
+}

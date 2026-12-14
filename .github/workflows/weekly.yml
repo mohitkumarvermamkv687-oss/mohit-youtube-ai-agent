@@ -1,0 +1,30 @@
+name: Weekly videos
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 4 * * 1"   # Every Monday at 10:00 AM IST
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          TOKEN: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: |
+          printf '%s' "$TOKEN" > token.json
+          python agent.py
+      - run: |
+          git config user.name "youtube-agent"
+          git config user.email "actions@users.noreply.github.com"
+          if [ -f history.json ]; then
+            git add history.json
+            git diff --cached --quiet || (git commit -m "Update history" && git push)
+          fi
